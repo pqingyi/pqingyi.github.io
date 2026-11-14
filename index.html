@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FCFBFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16131A" media="(prefers-color-scheme: dark)">
 <title>Qingyi Pan (潘庆一) | Tsinghua University</title>
 <meta name="description" content="Qingyi Pan (潘庆一), Postdoctoral Researcher at Tsinghua University. LLM-based social simulation, LLM evaluation, time series and statistical machine learning.">
 <meta name="author" content="Qingyi Pan">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Qingyi Pan (潘庆一) | Tsinghua University">
 <meta property="og:description" content="Postdoctoral Researcher at Tsinghua University. LLM-based social simulation, LLM evaluation, time series and statistical machine learning.">
+<meta property="og:url" content="https://pqingyi.github.io/">
+<link rel="canonical" href="https://pqingyi.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23660874'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='serif'%3E潘%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Qingyi Pan","alternateName":"潘庆一",
@@ -30,9 +35,10 @@
   - 双花括号包着的大写占位符由 build.py 填充，不要手动删改。
   ============================================================
 -->
+<script>try{var l=localStorage.getItem("lang");if(l==="zh"||l==="en"){var d=document.documentElement;d.dataset.lang=l;d.lang=l==="zh"?"zh-CN":"en"}}catch(e){}</script>
 <style>
 :root{
-  --paper:#FCFBFD; --ink:#1F1A26; --muted:#5E586A; --faint:#8D8799;
+  --paper:#FCFBFD; --ink:#1F1A26; --muted:#5E586A; --faint:#746D80;
   --rule:#E7E2EC; --accent:#660874; --accent-soft:#F3EAF6;
   --salient:#E3A21A; --salient-fill:rgba(242,179,61,.15); --salient-strong:rgba(242,179,61,.34);
   --serif:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L","Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif;
@@ -50,6 +56,14 @@ body{margin:0; background:var(--paper); color:var(--ink);
   font:16.5px/1.65 var(--sans); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
 a{color:var(--accent); text-decoration:none; text-underline-offset:.18em}
 a:hover{text-decoration:underline}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+/* line breaking: even out headings, avoid one-word last lines in running text */
+h1,h2,h3,.lede,.pub-title{text-wrap:balance}
+p,li,figcaption,.pub-authors,.pub-venue{text-wrap:pretty}
+/* links inside running text carry a hairline underline, so they do not rely on colour alone */
+.prose a,.dated a,.what a,.plain a,.contact dd a{text-decoration:underline; text-decoration-thickness:1px;
+  text-decoration-color:color-mix(in srgb,var(--accent) 34%,transparent)}
+.prose a:hover,.dated a:hover,.what a:hover,.plain a:hover,.contact dd a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
 html[data-lang="en"] [lang="zh-CN"]{display:none !important}
 html[data-lang="zh"] [lang="en"]{display:none !important}
@@ -60,7 +74,14 @@ html[data-lang="zh"] body{line-height:1.8}
   backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px);
   border-bottom:1px solid transparent; transition:border-color .2s}
 .nav.scrolled{border-bottom-color:var(--rule)}
-.nav-in{max-width:1080px; margin:0 auto; padding:.65rem 1.5rem; display:flex; align-items:center; gap:1.25rem}
+.nav-in{--nav-gap:1.25rem; max-width:1080px; margin:0 auto; padding:.65rem 1.5rem; display:flex; align-items:center; gap:var(--nav-gap)}
+.nav-name{flex:none; font-family:var(--serif); font-size:1.06rem; line-height:1.3; color:var(--ink); white-space:nowrap; overflow:hidden;
+  max-width:0; margin-right:calc(-1 * var(--nav-gap)); opacity:0; visibility:hidden;
+  transition:opacity .2s, max-width .25s, margin-right .25s, visibility 0s .25s}
+.nav-name:hover{text-decoration:none; color:var(--accent)}
+.nav.show-name .nav-name{max-width:9em; margin-right:0; opacity:1; visibility:visible;
+  transition:opacity .2s .05s, max-width .25s, margin-right .25s, visibility 0s}
+@media (prefers-reduced-motion:reduce){.nav-name,.nav.show-name .nav-name{transition:none}}
 .nav-links{display:flex; gap:1.35rem; margin-left:auto; overflow-x:auto; scrollbar-width:none; font-size:.9rem}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links a{color:var(--muted); white-space:nowrap; padding:.2rem 0; border-bottom:2px solid transparent}
@@ -237,6 +258,7 @@ h3{font-family:var(--serif); font-weight:600; font-size:1.08rem; line-height:1.3
 .badge.preprint,.badge.workshop{color:var(--muted); border-color:var(--rule); font-weight:500}
 .pub-title{font-family:var(--serif); font-size:1.04rem; line-height:1.4; font-weight:600}
 .pub-title a{color:var(--ink)}
+.pub-title .nb{white-space:nowrap}
 .pub-title a:hover{color:var(--accent)}
 .pub-authors{font-size:.91rem; color:var(--muted); margin-top:.2rem}
 .pub-authors strong{color:var(--ink); font-weight:600}
@@ -246,11 +268,13 @@ h3{font-family:var(--serif); font-weight:600; font-size:1.08rem; line-height:1.3
 .pub-meta{display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; margin-top:.4rem; font-size:.8rem}
 .pub-meta .lk{font-size:.85rem; font-weight:500}
 .pub-meta .cites{color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+@media (min-width:901px){.pub-meta .cites{order:9; margin-left:auto}}
 .pub-meta .cites b{color:var(--ink); font-weight:600}
 .pub-sum{font-size:.9rem; color:var(--muted); margin:.45rem 0 0; max-width:64ch}
 
 .plain{margin:0; padding-left:1.15rem}
 .plain li{margin:0 0 .45rem}
+.plain li::marker{color:var(--faint)}
 .plain li:last-child{margin-bottom:0}
 .plain .demo{white-space:nowrap; margin-left:.3rem}
 .plain .no{color:var(--muted); font-size:.86rem; font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -265,8 +289,10 @@ footer{max-width:1080px; margin:0 auto; padding:0 1.5rem 3rem; font-size:.82rem;
 @media (max-height:800px) and (min-width:901px){ .side{position:static} }
 @media (max-width:900px){
   body{font-size:16px}
-  .nav-in{padding:.6rem 1.25rem; gap:.9rem}
-  .nav-links{margin-left:0; gap:1.1rem}
+  .nav-in{--nav-gap:.9rem; padding:.6rem 1.25rem}
+  .nav-links{flex:1; min-width:0; margin-left:0; gap:1.1rem; padding-right:1.5rem;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 1.7rem),transparent);
+    mask-image:linear-gradient(to right,#000 calc(100% - 1.7rem),transparent)}
   .wrap{display:block; padding:0 1.25rem}
   .side{position:static; padding:1.6rem 0 0; display:grid; grid-template-columns:108px minmax(0,1fr); gap:0 1.4rem; align-items:center}
   .portrait{width:108px; max-width:none; margin:0; font-size:2.4rem}
@@ -290,9 +316,35 @@ footer{max-width:1080px; margin:0 auto; padding:0 1.5rem 3rem; font-size:.82rem;
   footer{padding:0 1.25rem 2.5rem}
 }
 @media print{
+  @page{margin:15mm 14mm}
+  :root{--paper:#fff; --ink:#000; --muted:#333; --faint:#555; --rule:#cfcfcf; --accent:#4A0655; --accent-soft:#F5EFF7;
+    --salient:#B9820F; --salient-fill:rgba(242,179,61,.14); --salient-strong:rgba(242,179,61,.3)}
+  body{font-size:10.5pt; line-height:1.5}
   .nav,.pub-bar .seg{display:none}
-  .side{position:static}
-  body{background:#fff; color:#000}
+  .wrap{display:block; max-width:none; padding:0}
+  .side{position:static; padding:0; display:grid; grid-template-columns:86px minmax(0,1fr); gap:0 1.2rem; align-items:center}
+  .portrait{width:86px; max-width:none; margin:0}
+  .portrait::before{display:none}
+  .name{font-size:1.6rem}
+  .honor,.links{grid-column:1/-1}
+  .links{flex-direction:row; flex-wrap:wrap; gap:.3rem 1.3rem; margin-top:.8rem; padding-top:.8rem}
+  main{padding:1.2rem 0 0}
+  main section{padding-top:1.5rem}
+  .lede{font-size:1.3rem}
+  h2,.year,.sub-h{break-after:avoid}
+  .pub,.fig,.timeline li,.dated li,.plain li,.salfig{break-inside:avoid}
+  .pub{margin:0; padding-left:.6rem; padding-right:.6rem; grid-template-columns:5.4rem minmax(0,1fr)}
+  .badge{margin:.22rem 0 0}
+  .topic{grid-template-columns:200px minmax(0,1fr)}
+  .fig{max-width:none; margin-bottom:0}
+  /* figures print in their finished state */
+  .fig .mv,.fig .mvx{transform:none !important}
+  .fig .dr{stroke-dashoffset:0 !important}
+  .fig .ap{opacity:1 !important}
+  .sal-stage *,.sal-lab{animation:none !important; opacity:1 !important; stroke-dashoffset:0 !important}
+  .sal-stage .band{opacity:.11 !important}
+  .sal-stage .hist2{opacity:.5 !important}
+  footer{padding:0 0 .5rem; max-width:none}
 }
 </style>
 </head>
@@ -300,6 +352,7 @@ footer{max-width:1080px; margin:0 auto; padding:0 1.5rem 3rem; font-size:.82rem;
 
 <nav class="nav" id="nav" aria-label="Sections">
   <div class="nav-in">
+    <a class="nav-name" href="#top"><span lang="en">Qingyi Pan</span><span lang="zh-CN">潘庆一</span></a>
     <div class="nav-links">
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a>
       <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
@@ -739,7 +792,9 @@ function tagHTML(t){
 }
 function pubHTML(p){
   const url = p.links.pdf || p.links.doi || p.links.arxiv || "";
-  const title = url ? `<a href="${url}">${esc(p.title)}</a>` : esc(p.title);
+  /* keep hyphenated compounds such as "Self-Learning" on one line */
+  const t = esc(p.title).replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g, m => `<span class="nb">${m}</span>`);
+  const title = url ? `<a href="${url}">${t}</a>` : t;
   const tags = [...(LEVELS[p.abbr]||[]), ...(p.tags||[])].map(tagHTML).join("");
   const cites = p.cites ? `<span class="cites">${both(`Cited by <b>${p.cites}</b>`, `被引 <b>${p.cites}</b> 次`)}</span>` : "";
   const links = [["pdf","PDF"],["arxiv","arXiv"],["doi","DOI"],["code","Code"]]
@@ -797,15 +852,28 @@ function setLang(l){
 try { const saved = localStorage.getItem("lang"); if (saved === "zh" || saved === "en") setLang(saved); } catch(e){}
 document.getElementById("langBtn").addEventListener("click", () => setLang(root.dataset.lang === "zh" ? "en" : "zh"));
 
-/* nav: border on scroll + current section */
+/* nav: border on scroll, current section, and the name once the profile has scrolled away */
 const nav = document.getElementById("nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive:true});
-const navLinks = [...document.querySelectorAll(".nav-links a")];
+const strip = document.querySelector(".nav-links");
+const navLinks = [...strip.querySelectorAll("a")];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mark(id){
+  navLinks.forEach(a => {
+    const on = a.getAttribute("href") === "#" + id;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    /* on narrow screens the link strip scrolls: keep the current link in view */
+    if (on && strip.scrollWidth > strip.clientWidth)
+      strip.scrollTo({left: Math.max(0, a.offsetLeft - strip.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2), behavior: calm ? "auto" : "smooth"});
+  });
+}
 if ("IntersectionObserver" in window){
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-  }), {rootMargin:"-30% 0px -60% 0px"});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }),
+    {rootMargin:"-30% 0px -60% 0px"});
   document.querySelectorAll("main section").forEach(s => io.observe(s));
+  new IntersectionObserver(es => es.forEach(e => nav.classList.toggle("show-name", !e.isIntersecting)),
+    {rootMargin:"-52px 0px 0px 0px"}).observe(document.querySelector(".name"));
 }
 </script>
 </body>
