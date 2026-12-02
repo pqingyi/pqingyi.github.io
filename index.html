@@ -438,7 +438,7 @@ footer{max-width:1080px; margin:0 auto; padding:0 1.5rem 3rem; font-size:.82rem;
           <h3><span lang="en">LLM-based social simulation</span><span lang="zh-CN">大语言模型社会模拟</span></h3>
           <p lang="en">How faithfully can LLMs stand in for specific people, and for the diversity of a population? I build personalized simulation agents that combine general capabilities with individual-specific knowledge, through both prompt-based (non-parametric) and parametric injection, and study how to evaluate their fidelity to real individuals.</p>
           <p lang="zh-CN">大语言模型能在多大程度上模拟特定个体以及社会群体的多样性？我研究“通专结合”的个性化社会模拟智能体，通过提示（非参数化）与参数化两条路线注入个体知识，并研究如何评估模拟结果对真实个体的忠实程度。</p>
-          <div class="chips"><a href="#p-parade">PARADE</a><a href="#p-identity">LifeMem</a></div>
+          <div class="chips"><a href="#p-parade">PARADE (AAAI'27)</a><a href="#p-identity">LifeMem (AAAI'27)</a></div>
         </div>
       </div>
 
@@ -467,6 +467,7 @@ footer{max-width:1080px; margin:0 auto; padding:0 1.5rem 3rem; font-size:.82rem;
     <section id="news">
       <h2><span lang="en">News</span><span lang="zh-CN">近期动态</span></h2>
       <ul class="dated">
+        <li><span class="when">2026.11</span><span><span lang="en">Two papers are accepted to AAAI 2027: <a href="#p-parade">PARADE</a>, on composable demographic injection for values survey simulation, and <a href="#p-identity">LifeMem</a>, on mitigating identity essentialism in LLM agents.</span><span lang="zh-CN">两篇论文被 AAAI 2027 接收：面向价值观问卷模拟的可组合人口学参数注入工作 <a href="#p-parade">PARADE</a>，以及缓解大模型智能体身份本质化的工作 <a href="#p-identity">LifeMem</a>。</span></span></li>
         <li><span class="when">2026.11</span><span><span lang="en"><a href="#p-selective">SLIFT</a>, on selective self-learning from user feedback, is accepted to KDD 2027.</span><span lang="zh-CN">用户反馈选择性自学习工作 <a href="#p-selective">SLIFT</a> 被 KDD 2027 接收。</span></span></li>
         <li><span class="when">2026.10</span><span><span lang="en">Our paper on <a href="#p-llmss">LLM-guided series saliency</a> is published in <em>Machine Learning</em>.</span><span lang="zh-CN"><a href="#p-llmss">大模型引导的序列显著图</a>论文在 <em>Machine Learning</em> 期刊发表。</span></span></li>
         <li><span class="when">2026.10</span><span><span lang="en">Our paper on <a href="#p-caqa">continual action quality assessment</a> appears in IEEE TPAMI.</span><span lang="zh-CN"><a href="#p-caqa">持续动作质量评估</a>论文被 IEEE TPAMI 收录。</span></span></li>
@@ -598,7 +599,7 @@ const CAS1 = {t:"CAS Q1 Top", zh:"中科院一区 Top", k:"a"};
 const STAT_A = {t:"Statistics A-list journal", zh:"统计学 A 类期刊", k:"a"};
 const LEVELS = {
   "NeurIPS":["CCF-A","CAAI-A"], "IJCAI":["CCF-A","CAAI-A"], "CVPR":["CCF-A","CAAI-A"],
-  "KDD":["CCF-A","CAAI-A"], "SIGMOD":["CCF-A","CAAI-A"],
+  "KDD":["CCF-A","CAAI-A"], "SIGMOD":["CCF-A","CAAI-A"], "AAAI":["CCF-A","CAAI-A"],
   "TPAMI":["CCF-A","CAAI-A","IF 20.4",CAS1],
   "SCIS":["CCF-A","CAAI-A","IF 8.1",CAS1],
   "MLJ":[STAT_A,"CCF-B","CAAI-B","IF 4.9","JCR Q2"],
@@ -627,16 +628,22 @@ const PUBS = [
    authors:"Xuancheng Li, Haitao Li, Yujia Zhou, Qingyi Pan, Heng Wang, Yiqun Liu, Min Zhang, Qingyao Ai",
    venue:"ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), to appear",
    links:{arxiv:"https://arxiv.org/abs/2608.09109"}},
+  {id:"p-parade", year:2027, type:"conference", abbr:"AAAI",
+   title:"Composable Parametric Demographic Injection for Values Survey Simulation",
+   authors:"Xinyuan Cao, Qingyi Pan, Bangde Du, Yujia Zhou, Hexi Wang, Weihang Su, Yiqun Liu, Yueyue Wu, Min Zhang, Qingyao Ai",
+   venue:"AAAI Conference on Artificial Intelligence (AAAI), to appear",
+   links:{arxiv:"https://arxiv.org/abs/2610.23867"}},
+  {id:"p-identity", year:2027, type:"conference", abbr:"AAAI",
+   title:"Mitigating Identity Essentialism in LLM Agents with Longitudinal Life Trajectories",
+   authors:"Hexi Wang, Yujia Zhou, Bangde Du, Weihang Su, Xinyuan Cao, Qingyi Pan, Qingyao Ai, Yueyue Wu, Min Zhang, Yiqun Liu",
+   venue:"AAAI Conference on Artificial Intelligence (AAAI), to appear",
+   links:{arxiv:"https://arxiv.org/abs/2608.19621"}},
 
   // ---------------- 2026 ----------------
   {id:"p-dpff", year:2026, type:"preprint", abbr:"arXiv",
    title:"Directional Posterior Feedback Fusion for Query Reformulation in Dense Retrieval",
    authors:"Yiteng Tu, Qingyi Pan, Weihang Su, Jiaxin Mao, Yiqun Liu, Qingyao Ai",
    venue:"arXiv preprint arXiv:2610.29464", links:{arxiv:"https://arxiv.org/abs/2610.29464"}},
-  {id:"p-parade", year:2026, type:"preprint", abbr:"arXiv",
-   title:"Composable Parametric Demographic Injection for Values Survey Simulation",
-   authors:"Xinyuan Cao, Qingyi Pan, Bangde Du, Yujia Zhou, Hexi Wang, Weihang Su, Yiqun Liu, Yueyue Wu, Min Zhang, Qingyao Ai",
-   venue:"arXiv preprint arXiv:2610.23867", links:{arxiv:"https://arxiv.org/abs/2610.23867"}},
   {id:"p-engrich", year:2026, type:"preprint", abbr:"arXiv",
    title:"EnGRICH: Enhancing Generative Reward Modeling with Critiques from Humans",
    authors:"Xuancheng Li, Beining Wang, Haitao Li, Heng Wang, Yujia Zhou, Qingyi Pan, Blaze Chen, Yiqun Liu, Min Zhang, Qingyao Ai",
@@ -654,10 +661,6 @@ const PUBS = [
    authors:"Kanglei Zhou, Qingyi Pan, Xingxing Zhang, Hubert P. H. Shum, Frederick W. B. Li, Xiaohui Liang, Liyuan Wang",
    venue:"IEEE Transactions on Pattern Analysis and Machine Intelligence",
    links:{doi:"https://doi.org/10.1109/TPAMI.2026.3741078", arxiv:"https://arxiv.org/abs/2510.06842", code:"https://github.com/ZhouKanglei/MAGRPP"}},
-  {id:"p-identity", year:2026, type:"preprint", abbr:"arXiv",
-   title:"Mitigating Identity Essentialism in LLM Agents with Longitudinal Life Trajectories",
-   authors:"Hexi Wang, Yujia Zhou, Bangde Du, Weihang Su, Xinyuan Cao, Qingyi Pan, Qingyao Ai, Yueyue Wu, Min Zhang, Yiqun Liu",
-   venue:"arXiv preprint arXiv:2608.19621", links:{arxiv:"https://arxiv.org/abs/2608.19621"}},
   {id:"p-dynrubric", year:2026, type:"preprint", abbr:"arXiv",
    title:"Co-Evolving LLM Evaluators and Policies via DynamicRubric",
    authors:"Beining Wang, Weihang Su, Hongtao Tian, Hao Kong, Tao Yang, Ting Yao, Qingyi Pan, Yueyue Wu, Qingyao Ai, Min Zhang, Yiqun Liu",
